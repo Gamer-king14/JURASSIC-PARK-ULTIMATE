@@ -52,9 +52,12 @@
  <div id="bottom"><button class="action" id="rotate">↻ Drehen</button><button class="action" id="undo">↶ Rückgängig</button><button class="action primary" id="test">▶ PARK TESTEN</button></div>
  <div id="toast"></div><div id="mobileTip">Tippe auf die Insel, um zu bauen • Ziehe zum Drehen</div>
 </div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const root=document.getElementById('game');let scene,camera,renderer,controls,raycaster,ground,selected='tree',mode='select',rotation=0,money=250000,visitors=0,placed=[],fenceStart=null,testMode=false;
 const mat=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
 function box(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
