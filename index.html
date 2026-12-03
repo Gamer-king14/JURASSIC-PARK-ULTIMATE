@@ -52,12 +52,9 @@
  <div id="bottom"><button class="action" id="rotate">↻ Drehen</button><button class="action" id="undo">↶ Rückgängig</button><button class="action primary" id="test">▶ PARK TESTEN</button></div>
  <div id="toast"></div><div id="mobileTip">Tippe auf die Insel, um zu bauen • Ziehe zum Drehen</div>
 </div>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import {OrbitControls} from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const root=document.getElementById('game');let scene,camera,renderer,controls,raycaster,ground,selected='tree',mode='select',rotation=0,money=250000,visitors=0,placed=[],fenceStart=null,testMode=false;
 const mat=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
 function box(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
@@ -83,6 +80,6 @@ function label(k){return labels[k]||k}function spend(n){money=Math.max(0,money-n
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.opacity=0,1900)}
 document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.item;fenceStart=null;toast(label(selected)+' ausgewählt')}));document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;if(mode==='path')selected='path';if(mode==='fence')selected='fence';if(mode==='select')selected='tree';toast('Modus: '+b.textContent.trim())}));
 document.getElementById('rotate').onclick=()=>{rotation+=Math.PI/4;toast('Drehung: '+Math.round(rotation*180/Math.PI)+'°')};document.getElementById('undo').onclick=()=>{const o=placed.pop();if(o){scene.remove(o);toast('Letztes Objekt entfernt')}else toast('Noch nichts gebaut')};document.getElementById('test').onclick=()=>{testMode=!testMode;controls.enabled=!testMode;visitors=testMode?Math.max(12,placed.length*4):0;document.getElementById('visitors').textContent=visitors;document.getElementById('test').textContent=testMode?'■ BAUEN':'▶ PARK TESTEN';toast(testMode?'Park-Test gestartet! Besucher sind unterwegs.':'Zurück im Bau-Modus.')};
-function animate(){requestAnimationFrame(animate);controls?.update();renderer?.render(scene,camera)}setup();
+function animate(){requestAnimationFrame(animate);controls?.update();renderer?.render(scene,camera)}try{setup()}catch(err){console.error(err);const l=document.getElementById('loading');l.style.opacity=1;l.innerHTML='<div class="loadbox"><b>STARTFEHLER</b><p>JURASSIC PARK konnte nicht starten</p><small style="color:#fff">'+String(err.message||err).replace(/[<>&]/g,'')+'</small><p>Bitte Seite neu laden.</p></div>';}
 </script>
 </body></html>
